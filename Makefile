@@ -6,7 +6,7 @@ LIB=$(CURR_PATH)/lib
 COMM=$(CURR_PATH)/comm
 WINDOW=$(CURR_PATH)/window
 
-LD_FLAGS=-lpthread -ljsoncpp
+LD_FLAGS=-lpthread -lmyjson
 LIB_PATH=-L$(LIB)/lib
 
 INCLUDE=-I$(DATAPOOL) -I$(LIB)/include -I$(COMM) -I$(WINDOW)

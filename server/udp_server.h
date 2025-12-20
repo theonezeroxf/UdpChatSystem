@@ -36,5 +36,6 @@ private:
   int sock;
   int port;
   DataPool pool; // 数据池
-  std::map<uint32_t, struct sockaddr_in> online; // 在线列表
+  // std::map<uint32_t, struct sockaddr_in> online; // 在线列表
+  std::map<std::string, struct sockaddr_in> online;
 };

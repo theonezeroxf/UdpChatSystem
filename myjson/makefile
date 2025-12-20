@@ -1,3 +1,8 @@
+AR = ar   
+ARFLAGS = crs
+TARGET = libmyjson.a
+OBJS = ./*.o
+SRCS = ./*.cpp
 main :main.o value.o read.o write.o
 	g++ -o main main.o value.o read.o write.o 
 main.o:main.cpp read.h write.h
@@ -12,3 +17,7 @@ write.o:write.cpp write.h
 .PHONY:clean 
 clean:
 	$(RM) *.o main
+.PHONY:lib
+lib:
+	$(AR) $(ARFLAGS) $(TARGET) $(OBJS)
+

@@ -48,10 +48,13 @@ void UdpServer::RecvData(std::string &out_string)
     Data d;
     d.Unserialize(out_string);
 
+    char endpoint_buf[16];
+    sprintf(endpoint_buf,"%s:%d",inet_ntoa(peer.sin_addr),peer.sin_port);
+    std::string endpoint=endpoint_buf;
     //Data中的type字段控制客户端退出
     if(d.type == "quit")
     {
-      std::map<uint32_t, struct sockaddr_in>::iterator it = online.find(peer.sin_addr.s_addr);
+      std::map<std::string, struct sockaddr_in>::iterator it = online.find(endpoint);
       if(it != online.end())
       {
         online.erase(it->first);//first--key值
@@ -60,7 +63,7 @@ void UdpServer::RecvData(std::string &out_string)
     else
     {
       //将上线的信息维护到在线列表,map数据结构具有查重功能不用手动查重
-      online.insert(std::pair<uint32_t, struct sockaddr_in>(peer.sin_addr.s_addr, peer));
+      online.insert(std::pair<std::string, struct sockaddr_in>(endpoint,peer));
     }
   }
 }
@@ -79,7 +82,7 @@ void UdpServer::BroadCast()
   pool.GetMess(mess);
 
   //遍历map,向map中的所有好友发送消息(实现转发功能)
-  std::map<uint32_t, struct sockaddr_in>::iterator it = online.begin();
+  std::map<std::string, struct sockaddr_in>::iterator it = online.begin();
   for( ; it != online.end() ; it++ )
   {
     SendData(mess, it->second);//value-->sockaddr
