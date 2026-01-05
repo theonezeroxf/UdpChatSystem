@@ -1,0 +1,32 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/root/practice_project/UdpChatSystem/myjson/jsexcept.h
+exception
+-
+
+/root/practice_project/UdpChatSystem/myjson/value.cpp
+value.h
+/root/practice_project/UdpChatSystem/myjson/value.h
+string
+-
+utility
+-
+jsexcept.h
+/root/practice_project/UdpChatSystem/myjson/jsexcept.h
+
+/root/practice_project/UdpChatSystem/myjson/value.h
+iostream
+-
+map
+-
+vector
+-
+string
+-
+
