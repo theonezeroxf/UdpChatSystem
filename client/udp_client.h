@@ -8,6 +8,7 @@
 #include <arpa/inet.h>
 #include <stdlib.h>
 #include <netinet/in.h>
+#include "data.h"
 
 #define SIZE 1024 //发送信息的最大长度
 
@@ -24,6 +25,7 @@ public:
   //客户端发送数据
   void SendData(const std::string &in_string);
 
+  void SendData(Data d);
   ~UdpClient();
 
 private:

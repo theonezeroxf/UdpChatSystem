@@ -28,6 +28,13 @@ DataPool::DataPool(int _cap)
     sem_post(&data_sem);
   }
 
+  void DataPool::PutData(Data d)
+  {
+    std::string out_str;
+    d.Serialize(out_str);
+    PutMess(out_str);
+  }
+
 DataPool::~DataPool()
   {
     sem_destroy(&blank_sem);

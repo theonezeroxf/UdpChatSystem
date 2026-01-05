@@ -9,6 +9,7 @@ WINDOW=$(CURR_PATH)/window
 LD_FLAGS=-lpthread -lmyjson
 LIB_PATH=-L$(LIB)/lib
 
+CC_FLAGS:=-Wall -g
 INCLUDE=-I$(DATAPOOL) -I$(LIB)/include -I$(COMM) -I$(WINDOW)
 
 cc=g++
@@ -30,11 +31,11 @@ $(cli_bin):$(cli_obj)
 	$(cc) -o $@ $^ $(LIB_PATH) $(LD_FLAGS) -lncurses
 
 %.o:$(SERVER)/%.cpp 
-	$(cc) -c $< $(INCLUDE)      
+	$(cc) -c $< $(INCLUDE)
 %.o:$(CLIENT)/%.cpp
-	$(cc) -c $< $(INCLUDE)      
+	$(cc) -c $< $(INCLUDE) 
 %.o:$(DATAPOOL)/%.cpp
-	$(cc) -c $< $(INCLUDE)     
+	$(cc) -c $< $(INCLUDE) 
 %.o:$(COMM)/%.cpp 
 	$(cc) -c $< $(INCLUDE) 
 %.o:$(WINDOW)/%.cpp 

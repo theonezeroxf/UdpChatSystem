@@ -1,3 +1,24 @@
+// #include "udp_client.h"
+// #include "window.h"
+// #include "data.h"
+// #include <signal.h>
+// #include <pthread.h>
+// #include <vector>
+// #include "chat_client.h"
+
+// int main(int argc, char* argv[])
+// {
+//   if(argc != 3)
+//   {
+//     std::cout << "Usage:" << argv[1] << " [server_ip][server_port]" << std::endl; 
+//     return 1;
+//   }
+//   ChatClient client(argv[1], atoi(argv[2]));
+//   client.Run();
+
+//   return 0;
+// }
+
 #include "udp_client.h"
 #include "window.h"
 #include "data.h"

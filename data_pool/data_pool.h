@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <semaphore.h>
-
+#include "data.h"
 #define NUM 256
 
 class DataPool
@@ -14,6 +14,8 @@ public:
   void GetMess(std::string &out_mess);
 
   void PutMess(const std::string &in_mess);
+
+  void PutData(Data d);
 
   ~DataPool();
 

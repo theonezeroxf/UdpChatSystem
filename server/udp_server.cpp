@@ -2,95 +2,108 @@
 #include "data.h"
 
 //在构造函数中不要做有风险的事
-UdpServer::UdpServer(uint16_t _port)
-  :port(_port)
-{}
-
-void UdpServer::InitServer()
+// UdpServer::UdpServer(uint16_t _port,const char *ip,int db_port, const char *db_name, const char *user_name, const char *password, int maxconn, int timeout = 5)
+//   :port(_port),is_run(false),
+//   con_pool(ip,db_port,db_name,user_name,password,maxconn,timeout)
+// {
+// }
+UdpServer::UdpServer(short port):
+ socket_(io_context_, udp::endpoint(udp::v4(), port)),
+ pool_("172.22.9.223",3306,"chat_system","root","root",3,5)
 {
-  //创建套接字(UDP)
-  sock = socket(AF_INET, SOCK_DGRAM, 0);
-  if(sock < 0){
-    std::cerr << "socket error!" << std::endl;
-    return;
-  }
-  //绑定端口号
-  struct sockaddr_in addr;
-  addr.sin_family = AF_INET;
-  addr.sin_port = htons(port);
-  //INADDR_ANY代表所有的ip地址
-  addr.sin_addr.s_addr = htonl(INADDR_ANY);
-  if(bind(sock, (struct sockaddr*)&addr, sizeof(addr)) < 0){
-    std::cerr << "bind error!" << std::endl;
-    return;
-    //UDP不需要发送缓冲区,不需要超时重传
-    //TCP需要发送缓冲区，需要超时重传(用户不管，所以要存在发送缓冲区)
-    //TCP存在接收、发送缓冲区.什么时候发由TCP控制(流量控制、超时重传、拥塞控制)
-    //UDP存在接收缓冲区、但不存在发送缓冲区
-  }
+  do_recv();
+}
+void UdpServer::do_recv()
+{
+  // udp::endpoint sender_endpoint;
+  socket_.async_receive_from(
+        boost::asio::buffer(data_, max_length), sender_endpoint,
+        [this](boost::system::error_code ec, std::size_t bytes_recvd)
+        {
+          if(!ec)
+          {
+            data_[bytes_recvd]=0;
+            std::string str=data_;
+            Data d;
+            d.Unserialize(str);
+            printf("[%ld]:%s\n",bytes_recvd,d.message.c_str());
+            io_context_.post(std::bind(&UdpServer::DealPacket,this,sender_endpoint,d));
+            // online.insert({d.nick_name,sender_endpoint});
+            // pool.PutData(d);
+            // do_broadcast(bytes_recvd);
+          }
+          else
+          {
+            do_recv();
+          }
+        });
 }
 
-//服务器收数据
-void UdpServer::RecvData(std::string &out_string)
-{
-  char buf[SIZE];
-  //服务器要维护在线用户列表,所以有必要保存对端信息
-  struct sockaddr_in peer;
-  socklen_t len = sizeof(peer);
-  ssize_t rs = recvfrom(sock, buf, SIZE - 1, 0, (struct sockaddr*)&peer, &len);
-  if(rs > 0){
-    buf[rs] = 0;
-    out_string = buf;
-    //将服务器收到的消息放到数据池中
-    pool.PutMess(out_string);
 
-    //将收到数据反序列化解析
-    Data d;
-    d.Unserialize(out_string);
 
-    char endpoint_buf[16];
-    sprintf(endpoint_buf,"%s:%d",inet_ntoa(peer.sin_addr),peer.sin_port);
-    std::string endpoint=endpoint_buf;
-    //Data中的type字段控制客户端退出
-    if(d.type == "quit")
-    {
-      std::map<std::string, struct sockaddr_in>::iterator it = online.find(endpoint);
-      if(it != online.end())
-      {
-        online.erase(it->first);//first--key值
-      }
-    }
-    else
-    {
-      //将上线的信息维护到在线列表,map数据结构具有查重功能不用手动查重
-      online.insert(std::pair<std::string, struct sockaddr_in>(endpoint,peer));
-    }
+
+
+  void UdpServer::do_send(udp::endpoint ep,Data d)
+  {
+    std::string packet;
+    d.Serialize(packet);
+    socket_.async_send_to(
+        boost::asio::buffer(packet),ep,
+        [this](boost::system::error_code ec, std::size_t bytes_sent)
+        {
+
+          if(!ec)          do_recv();
+          else printf("[ERR] %s",ec.message().c_str());
+        });
   }
-}
 
-//服务器向目的地址发送消息
-void UdpServer::SendData(const std::string &in_string, const struct sockaddr_in &peer)
-{
-    sendto(sock, in_string.c_str(), in_string.size(), 0, (struct sockaddr*)&peer, sizeof(peer));
-}
+
 
 //服务器向在线列表中的所有人发送消息
-void UdpServer::BroadCast()
+void UdpServer::do_broadcast(Data d)
 {
-  std::string mess;
-  //从数据池中取到数据
-  pool.GetMess(mess);
+  // std::string mess;
+  // //从数据池中取到数据
+  // pool.GetMess(mess);
+  std::string packet;
+  d.Serialize(packet);
 
   //遍历map,向map中的所有好友发送消息(实现转发功能)
-  std::map<std::string, struct sockaddr_in>::iterator it = online.begin();
+  std::map<std::string, udp::endpoint>::iterator it = online.begin();
   for( ; it != online.end() ; it++ )
   {
-    SendData(mess, it->second);//value-->sockaddr
+    // SendData(mess, it->second);//value-->sockaddr
+    socket_.async_send_to(
+        boost::asio::buffer(packet), it->second,
+        [this](boost::system::error_code ec, std::size_t bytes_sent)
+        {
+          if(ec)   std::cout<<ec.message()<<std::endl;
+        });
   }
+  do_recv();
+}
+
+void UdpServer::Run()
+{
+  boost::asio::signal_set signals(io_context_, SIGINT, SIGTERM);
+
+// 异步等待信号
+  signals.async_wait([this](const boost::system::error_code& ec, int signal){
+    if (!ec) {
+      if (signal == SIGINT || signal == SIGTERM){
+        std::cout << "收到 SIGINT，准备退出...\n";
+        io_context_.stop();
+      };
+
+    }
+  });
+  t_=std::thread([this](){
+    io_context_.run();
+  });
+  t_.join();
+  std::cout << "收到 SIGINT，成功退出...\n";
 }
 
 UdpServer::~UdpServer()
-  {
-    close(sock);
-    port = -1;
-  }
+{
+}

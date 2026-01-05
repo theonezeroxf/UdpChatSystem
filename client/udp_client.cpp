@@ -16,7 +16,7 @@ void UdpClient::InitClient()
     return;
   }
 }
-  
+
 //客户端收数据
 void UdpClient::RecvData(std::string &out_string)
 {
@@ -34,6 +34,14 @@ void UdpClient::RecvData(std::string &out_string)
 void UdpClient::SendData(const std::string &in_string)
 {
   sendto(sock, in_string.c_str(), in_string.size(), 0, (struct sockaddr*)&server_addr, sizeof(server_addr));
+}
+
+void UdpClient::SendData(Data d)
+{
+  std::string out_str;
+  d.Serialize(out_str);
+  SendData(out_str);
+  
 }
 
 UdpClient::~UdpClient()
