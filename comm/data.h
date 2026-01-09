@@ -17,6 +17,8 @@ public:
   void Serialize(std::string &out_string);
   //反序列化
   void Unserialize(std::string &in_string);
+
+  friend std::ostream& operator<<(std::ostream& os, const Data& d);
   ~Data();
 
 public:

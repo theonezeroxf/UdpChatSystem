@@ -5,7 +5,14 @@ Window::Window()
 {
   initscr();//COLS, LINES
 }
-//获取四个窗口的句柄
+void Window::Init()
+{
+  DrawHeader();
+  DrawInput();
+  DrawOnline();
+  DrawOutput();
+}
+// 获取四个窗口的句柄
 WINDOW* Window::GetHeader()
 {
   return header;
@@ -90,6 +97,7 @@ Window::~Window()
 {
   //结束初始化
   endwin();
+  printf("Window::~Window()\n");
 }
 
 //int main()

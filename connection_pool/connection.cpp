@@ -16,6 +16,7 @@ bool Connection::insert_delete_update(const char *sql)
     if (0 != mysql_query(_conn, sql))
     {
         printf("Mysql inser_delte_update error!");
+        printf("sql: %s\n",sql);
         return false;
     }
     return true;

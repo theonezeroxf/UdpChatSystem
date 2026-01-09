@@ -1,51 +1,102 @@
 #include "udp_client.h"
 
-UdpClient::UdpClient(std::string server_ip, uint16_t server_port)
+UdpClient::UdpClient(std::string server_ip, std::string server_port)
+  :sock_(io_context_,udp::endpoint(udp::v4(), 0))
 {
-  server_addr.sin_family = AF_INET;
-  server_addr.sin_port = htons(server_port);
-  server_addr.sin_addr.s_addr = inet_addr(server_ip.c_str());
+
+  udp::resolver resolver(io_context_);
+  udp::resolver::results_type endpoints =
+      resolver.resolve(udp::v4(), server_ip, server_port);
+  server_ep_=*endpoints.begin();
 }
 
-void UdpClient::InitClient()
+void UdpClient::Start()
 {
-  //创建套接字
-  sock = socket(AF_INET, SOCK_DGRAM, 0);
-  if(sock < 0){
-    std::cerr << "socket error!" << std::endl;
-    return;
+  is_runing_=true;
+  do_recv();
+//   boost::asio::signal_set signals((io_context_, SIGINT, SIGTERM));
+// // 异步等待信号
+//   signals.async_wait([this](const boost::system::error_code& ec, int signal){
+//     if (!ec) {
+//       if (signal == SIGINT || signal == SIGTERM){
+//         std::cout << "收到 SIGINT，准备退出...\n";
+//         io_context_.stop();
+//         is_runing_=false;
+//       };
+//     }
+//   });
+  t_=std::thread([this](){
+    io_context_.run();
+  });
+  // t_.join();
+}
+
+void UdpClient::dealPacket(Data d)
+{
+  if(d.type=="login_ok"){
+    login_success_=true;
+  }else{
+    printf("[Packet ] %s",d.message.c_str());
   }
 }
 
-//客户端收数据
-void UdpClient::RecvData(std::string &out_string)
+void UdpClient::do_recv()
 {
-  char buf[SIZE];
-  struct sockaddr_in peer;
-  socklen_t len = sizeof(peer);
-  ssize_t rs = recvfrom(sock, buf, SIZE - 1, 0, (struct sockaddr*)&peer, &len);
-  if(rs > 0){
-    buf[rs] = 0;
-    out_string = buf;
-  }
+  // size_t bytes_recvd= sock_.receive_from(
+  //   boost::asio::buffer(buf_, SIZE), server_ep_);
+  // buf_[bytes_recvd]='\0';
+  // std::string packet=buf_;
+  // Data d;
+  // io_context_.post(std::bind(&UdpClient::dealPacket,this,d));
+  sock_.async_receive_from(
+    boost::asio::buffer(buf_,SIZE),
+    server_ep_,
+    [this](boost::system::error_code ec, std::size_t bytes_recvd){
+      if(!ec){
+        buf_[bytes_recvd]='\0';
+        std::string packet=buf_;
+        Data d;
+        d.Unserialize(packet);
+        io_context_.post(std::bind(&UdpClient::dealPacket,this,d));
+        do_recv();
+      }else{
+        do_recv();
+      }
+  });
 }
 
-//客户端发送数据
-void UdpClient::SendData(const std::string &in_string)
+void UdpClient::do_send(Data d)
 {
-  sendto(sock, in_string.c_str(), in_string.size(), 0, (struct sockaddr*)&server_addr, sizeof(server_addr));
+  std::string packet;
+  d.Serialize(packet);
+  sock_.async_send_to(
+    boost::asio::buffer(packet),
+    server_ep_,
+    [this](boost::system::error_code ec, std::size_t bytes_recvd){
+      if(ec) printf("[ERR] %s",ec.message().c_str());
+    });
 }
 
-void UdpClient::SendData(Data d)
+void UdpClient::do_blocking_send(Data d)
 {
-  std::string out_str;
-  d.Serialize(out_str);
-  SendData(out_str);
-  
+    std::string packet;
+    d.Serialize(packet);
+    sock_.send_to(boost::asio::buffer(packet),server_ep_);
+}
+
+void UdpClient::do_blocking_recv(Data &d)
+{
+  size_t recv_byted=sock_.receive_from(boost::asio::buffer(buf_,SIZE),server_ep_);
+  buf_[recv_byted]='\0';
+  std::string packet=buf_;
+  d.Unserialize(packet);
 }
 
 UdpClient::~UdpClient()
 {
-  close(sock);
+  // close(sock);
+  // t_.join();
+  printf("UdpClient::~UdpClient()\n");
+  sock_.close();
 }
 

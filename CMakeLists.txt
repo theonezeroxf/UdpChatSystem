@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 add_compile_options(-O0)
 
 find_package(Threads REQUIRED)
-# find_package(Curses REQUIRED)
+find_package(Curses REQUIRED)
 
 include_directories(client comm data_pool lib/include myjson server window connection_pool)
 include_directories(comm data_pool lib/include myjson server)
@@ -29,7 +29,9 @@ aux_source_directory (window window_SRC)
 
 # enable_testing()
 # add_test(NAME connection_pool_test COMMAND connection_pool_test)
-add_executable (chatServer chatServer.cpp ${server_SRC} ${comm_SRC} ${data_pool_SRC} ${myjson_SRC})
-target_link_libraries(chatServer PRIVATE Threads::Threads)
-# add_executable (chatClient chatClientMain.cpp ${client_SRC} ${comm_SRC} ${data_pool_SRC} ${myjson_SRC} ${window_SRC})
-# target_link_libraries(chatClient PRIVATE Threads::Threads ncurses)
+
+add_executable (chatServer chatServer.cpp ${server_SRC} ${comm_SRC} ${connection_pool_SRC} ${myjson_SRC})
+target_link_libraries(chatServer PRIVATE Threads::Threads mysqlclient)
+
+add_executable (chatClient chatClientMain.cpp ${client_SRC} ${comm_SRC} ${data_pool_SRC} ${myjson_SRC} ${window_SRC})
+target_link_libraries(chatClient PRIVATE Threads::Threads ncurses)

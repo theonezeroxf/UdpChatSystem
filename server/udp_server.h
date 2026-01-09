@@ -23,6 +23,7 @@ public:
   void do_send(udp::endpoint ep,Data d);
   //服务器向在线列表中的所有人发送消息
   void do_broadcast(Data d);
+  void do_broadcast_except_self(udp::endpoint ep,Data d);
 
   void Run();
 
@@ -30,6 +31,7 @@ public:
   void DealLogin(udp::endpoint sender_endpoint,Data d);
   void DealQuit(udp::endpoint sender_endpoint,Data d);
   void DealRegist(udp::endpoint sender_endpoint,Data d);
+
   // void DealTxt(Data d);
 
   ~UdpServer();

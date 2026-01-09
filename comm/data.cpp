@@ -29,6 +29,14 @@ void Data::Unserialize(std::string &in_string)
   type = root["type"].getstring();
 }
 
+std::ostream &operator<<(std::ostream &os, const Data &d)
+{
+    // TODO: 在此处插入 return 语句
+    os<<"[dst:"<<d.school<<"]{type: "<<d.type<<", nickname: "<<d.nick_name<<", message: "<<d.message<<"}"<<std::endl;
+    return os;
+}
+
+
 Data::~Data()
 {}
 

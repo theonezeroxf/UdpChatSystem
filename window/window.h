@@ -9,6 +9,8 @@ class Window
 {
 public:
   Window();
+  
+  void Init();
   //绘制4个窗口
   void DrawHeader();
   void DrawOutput();
@@ -18,6 +20,7 @@ public:
   void PutWindow(WINDOW *w, int y, int x,std::string& message);  
   //从该窗口获得字符串
   void GetWindow(WINDOW *w, std::string &out_string);
+
 
   //获得4个窗口的句柄
   WINDOW* GetHeader();

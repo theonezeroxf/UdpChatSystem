@@ -26,8 +26,10 @@ void UdpServer::do_recv()
             std::string str=data_;
             Data d;
             d.Unserialize(str);
-            printf("[%ld]:%s\n",bytes_recvd,d.message.c_str());
+            std::cout<<d<<std::endl;
+            // printf("[%ld]:%s\n",bytes_recvd,d.message.c_str());
             io_context_.post(std::bind(&UdpServer::DealPacket,this,sender_endpoint,d));
+            do_recv();
             // online.insert({d.nick_name,sender_endpoint});
             // pool.PutData(d);
             // do_broadcast(bytes_recvd);
@@ -80,7 +82,26 @@ void UdpServer::do_broadcast(Data d)
           if(ec)   std::cout<<ec.message()<<std::endl;
         });
   }
-  do_recv();
+}
+
+void UdpServer::do_broadcast_except_self(udp::endpoint ep, Data d)
+{
+  std::string packet;
+  d.Serialize(packet);
+
+  //遍历map,向map中的所有好友发送消息(实现转发功能)
+  std::map<std::string, udp::endpoint>::iterator it = online.begin();
+  for( ; it != online.end() ; it++ )
+  {
+    if(it->second!=ep){
+      socket_.async_send_to(
+          boost::asio::buffer(packet), it->second,
+          [this](boost::system::error_code ec, std::size_t bytes_sent)
+          {
+            if(ec)   std::cout<<ec.message()<<std::endl;
+          });
+    }
+  }
 }
 
 void UdpServer::Run()
