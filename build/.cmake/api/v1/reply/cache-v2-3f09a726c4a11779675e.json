@@ -1198,6 +1198,22 @@
 			"value" : "/usr/lib/x86_64-linux-gnu/libcurses.so"
 		},
 		{
+			"name" : "CURSES_EXTRA_LIBRARY",
+			"properties" : 
+			[
+				{
+					"name" : "ADVANCED",
+					"value" : "1"
+				},
+				{
+					"name" : "HELPSTRING",
+					"value" : "(This variable does not exist and should not be used)"
+				}
+			],
+			"type" : "UNINITIALIZED",
+			"value" : ""
+		},
+		{
 			"name" : "CURSES_FORM_LIBRARY",
 			"properties" : 
 			[

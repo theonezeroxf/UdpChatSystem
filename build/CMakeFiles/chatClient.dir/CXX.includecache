@@ -6,21 +6,23 @@
 
 #IncludeRegexTransform: 
 
-/root/practice_project/UdpChatSystem/myjson/jsexcept.h
-exception
+../comm/data.h
+iostream
 -
-
-/root/practice_project/UdpChatSystem/myjson/value.cpp
-value.h
-/root/practice_project/UdpChatSystem/myjson/value.h
 string
 -
-utility
+value.h
 -
-jsexcept.h
-/root/practice_project/UdpChatSystem/myjson/jsexcept.h
+write.h
+-
+read.h
+-
 
-/root/practice_project/UdpChatSystem/myjson/value.h
+../lib/include/read.h
+value.h
+../lib/include/value.h
+
+../lib/include/value.h
 iostream
 -
 map
@@ -28,5 +30,31 @@ map
 vector
 -
 string
+-
+
+../lib/include/write.h
+value.h
+../lib/include/value.h
+
+/root/practice_project/UdpChatSystem/window/chat_window.cpp
+chat_window.h
+/root/practice_project/UdpChatSystem/window/chat_window.h
+
+/root/practice_project/UdpChatSystem/window/chat_window.h
+vector
+-
+string
+-
+algorithm
+-
+window.h
+/root/practice_project/UdpChatSystem/window/window.h
+data.h
+/root/practice_project/UdpChatSystem/window/data.h
+
+/root/practice_project/UdpChatSystem/window/window.h
+iostream
+-
+ncurses.h
 -
 

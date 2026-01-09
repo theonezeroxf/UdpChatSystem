@@ -3,6 +3,7 @@
 
 CMakeFiles/chatServer.dir/chatServer.cpp.o: ../comm/data.h
 CMakeFiles/chatServer.dir/chatServer.cpp.o: ../connection_pool/BlockQueue.hpp
+CMakeFiles/chatServer.dir/chatServer.cpp.o: ../connection_pool/connection.h
 CMakeFiles/chatServer.dir/chatServer.cpp.o: ../connection_pool/connection_pool.h
 CMakeFiles/chatServer.dir/chatServer.cpp.o: ../lib/include/read.h
 CMakeFiles/chatServer.dir/chatServer.cpp.o: ../lib/include/value.h
@@ -16,12 +17,14 @@ CMakeFiles/chatServer.dir/comm/data.cpp.o: ../lib/include/write.h
 CMakeFiles/chatServer.dir/comm/data.cpp.o: ../comm/data.cpp
 CMakeFiles/chatServer.dir/comm/data.cpp.o: ../comm/data.h
 
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../comm/data.h
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../lib/include/read.h
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../lib/include/value.h
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../lib/include/write.h
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../data_pool/data_pool.cpp
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../data_pool/data_pool.h
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o: ../connection_pool/BlockQueue.hpp
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o: ../connection_pool/connection.cpp
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o: ../connection_pool/connection.h
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o: ../connection_pool/connection_pool.h
+
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o: ../connection_pool/BlockQueue.hpp
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o: ../connection_pool/connection_pool.cpp
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o: ../connection_pool/connection_pool.h
 
 CMakeFiles/chatServer.dir/myjson/main.cpp.o: ../myjson/main.cpp
 
@@ -39,6 +42,7 @@ CMakeFiles/chatServer.dir/myjson/write.cpp.o: ../myjson/write.h
 
 CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../comm/data.h
 CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../connection_pool/BlockQueue.hpp
+CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../connection_pool/connection.h
 CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../connection_pool/connection_pool.h
 CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../lib/include/read.h
 CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../lib/include/value.h
@@ -48,6 +52,7 @@ CMakeFiles/chatServer.dir/server/deal_packet.cpp.o: ../server/udp_server.h
 
 CMakeFiles/chatServer.dir/server/udp_server.cpp.o: ../comm/data.h
 CMakeFiles/chatServer.dir/server/udp_server.cpp.o: ../connection_pool/BlockQueue.hpp
+CMakeFiles/chatServer.dir/server/udp_server.cpp.o: ../connection_pool/connection.h
 CMakeFiles/chatServer.dir/server/udp_server.cpp.o: ../connection_pool/connection_pool.h
 CMakeFiles/chatServer.dir/server/udp_server.cpp.o: ../lib/include/read.h
 CMakeFiles/chatServer.dir/server/udp_server.cpp.o: ../lib/include/value.h

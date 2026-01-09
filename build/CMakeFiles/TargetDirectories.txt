@@ -1,3 +1,4 @@
 /root/practice_project/UdpChatSystem/build/CMakeFiles/edit_cache.dir
+/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir
 /root/practice_project/UdpChatSystem/build/CMakeFiles/rebuild_cache.dir
 /root/practice_project/UdpChatSystem/build/CMakeFiles/chatServer.dir

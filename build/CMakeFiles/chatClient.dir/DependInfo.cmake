@@ -13,6 +13,7 @@ set(CMAKE_DEPENDS_CHECK_CXX
   "/root/practice_project/UdpChatSystem/myjson/read.cpp" "/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir/myjson/read.cpp.o"
   "/root/practice_project/UdpChatSystem/myjson/value.cpp" "/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir/myjson/value.cpp.o"
   "/root/practice_project/UdpChatSystem/myjson/write.cpp" "/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir/myjson/write.cpp.o"
+  "/root/practice_project/UdpChatSystem/window/chat_window.cpp" "/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir/window/chat_window.cpp.o"
   "/root/practice_project/UdpChatSystem/window/loginWindow.cpp" "/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir/window/loginWindow.cpp.o"
   "/root/practice_project/UdpChatSystem/window/window.cpp" "/root/practice_project/UdpChatSystem/build/CMakeFiles/chatClient.dir/window/window.cpp.o"
   )
@@ -27,6 +28,7 @@ set(CMAKE_CXX_TARGET_INCLUDE_PATH
   "../myjson"
   "../server"
   "../window"
+  "../connection_pool"
   )
 
 # Targets to which this target links.

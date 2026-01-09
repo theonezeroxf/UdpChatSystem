@@ -109,22 +109,35 @@ CMakeFiles/chatServer.dir/comm/data.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/chatServer.dir/comm/data.cpp.s"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/practice_project/UdpChatSystem/comm/data.cpp -o CMakeFiles/chatServer.dir/comm/data.cpp.s
 
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: CMakeFiles/chatServer.dir/flags.make
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o: ../data_pool/data_pool.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o"
-	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o -c /root/practice_project/UdpChatSystem/data_pool/data_pool.cpp
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o: CMakeFiles/chatServer.dir/flags.make
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o: ../connection_pool/connection.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o"
+	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o -c /root/practice_project/UdpChatSystem/connection_pool/connection.cpp
 
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/practice_project/UdpChatSystem/data_pool/data_pool.cpp > CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.i
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/chatServer.dir/connection_pool/connection.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/practice_project/UdpChatSystem/connection_pool/connection.cpp > CMakeFiles/chatServer.dir/connection_pool/connection.cpp.i
 
-CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/practice_project/UdpChatSystem/data_pool/data_pool.cpp -o CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.s
+CMakeFiles/chatServer.dir/connection_pool/connection.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/chatServer.dir/connection_pool/connection.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/practice_project/UdpChatSystem/connection_pool/connection.cpp -o CMakeFiles/chatServer.dir/connection_pool/connection.cpp.s
+
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o: CMakeFiles/chatServer.dir/flags.make
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o: ../connection_pool/connection_pool.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o"
+	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o -c /root/practice_project/UdpChatSystem/connection_pool/connection_pool.cpp
+
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /root/practice_project/UdpChatSystem/connection_pool/connection_pool.cpp > CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.i
+
+CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /root/practice_project/UdpChatSystem/connection_pool/connection_pool.cpp -o CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.s
 
 CMakeFiles/chatServer.dir/myjson/main.cpp.o: CMakeFiles/chatServer.dir/flags.make
 CMakeFiles/chatServer.dir/myjson/main.cpp.o: ../myjson/main.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/chatServer.dir/myjson/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/chatServer.dir/myjson/main.cpp.o"
 	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/myjson/main.cpp.o -c /root/practice_project/UdpChatSystem/myjson/main.cpp
 
 CMakeFiles/chatServer.dir/myjson/main.cpp.i: cmake_force
@@ -137,7 +150,7 @@ CMakeFiles/chatServer.dir/myjson/main.cpp.s: cmake_force
 
 CMakeFiles/chatServer.dir/myjson/read.cpp.o: CMakeFiles/chatServer.dir/flags.make
 CMakeFiles/chatServer.dir/myjson/read.cpp.o: ../myjson/read.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/chatServer.dir/myjson/read.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/chatServer.dir/myjson/read.cpp.o"
 	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/myjson/read.cpp.o -c /root/practice_project/UdpChatSystem/myjson/read.cpp
 
 CMakeFiles/chatServer.dir/myjson/read.cpp.i: cmake_force
@@ -150,7 +163,7 @@ CMakeFiles/chatServer.dir/myjson/read.cpp.s: cmake_force
 
 CMakeFiles/chatServer.dir/myjson/value.cpp.o: CMakeFiles/chatServer.dir/flags.make
 CMakeFiles/chatServer.dir/myjson/value.cpp.o: ../myjson/value.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/chatServer.dir/myjson/value.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/chatServer.dir/myjson/value.cpp.o"
 	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/myjson/value.cpp.o -c /root/practice_project/UdpChatSystem/myjson/value.cpp
 
 CMakeFiles/chatServer.dir/myjson/value.cpp.i: cmake_force
@@ -163,7 +176,7 @@ CMakeFiles/chatServer.dir/myjson/value.cpp.s: cmake_force
 
 CMakeFiles/chatServer.dir/myjson/write.cpp.o: CMakeFiles/chatServer.dir/flags.make
 CMakeFiles/chatServer.dir/myjson/write.cpp.o: ../myjson/write.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/chatServer.dir/myjson/write.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/chatServer.dir/myjson/write.cpp.o"
 	/usr/bin/g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/chatServer.dir/myjson/write.cpp.o -c /root/practice_project/UdpChatSystem/myjson/write.cpp
 
 CMakeFiles/chatServer.dir/myjson/write.cpp.i: cmake_force
@@ -180,7 +193,8 @@ chatServer_OBJECTS = \
 "CMakeFiles/chatServer.dir/server/deal_packet.cpp.o" \
 "CMakeFiles/chatServer.dir/server/udp_server.cpp.o" \
 "CMakeFiles/chatServer.dir/comm/data.cpp.o" \
-"CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o" \
+"CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o" \
+"CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o" \
 "CMakeFiles/chatServer.dir/myjson/main.cpp.o" \
 "CMakeFiles/chatServer.dir/myjson/read.cpp.o" \
 "CMakeFiles/chatServer.dir/myjson/value.cpp.o" \
@@ -193,14 +207,15 @@ chatServer: CMakeFiles/chatServer.dir/chatServer.cpp.o
 chatServer: CMakeFiles/chatServer.dir/server/deal_packet.cpp.o
 chatServer: CMakeFiles/chatServer.dir/server/udp_server.cpp.o
 chatServer: CMakeFiles/chatServer.dir/comm/data.cpp.o
-chatServer: CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o
+chatServer: CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o
+chatServer: CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o
 chatServer: CMakeFiles/chatServer.dir/myjson/main.cpp.o
 chatServer: CMakeFiles/chatServer.dir/myjson/read.cpp.o
 chatServer: CMakeFiles/chatServer.dir/myjson/value.cpp.o
 chatServer: CMakeFiles/chatServer.dir/myjson/write.cpp.o
 chatServer: CMakeFiles/chatServer.dir/build.make
 chatServer: CMakeFiles/chatServer.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable chatServer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/root/practice_project/UdpChatSystem/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable chatServer"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/chatServer.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

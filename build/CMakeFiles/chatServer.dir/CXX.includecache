@@ -26,6 +26,18 @@ mutex
 semaphore.h
 -
 
+../connection_pool/connection.h
+mysql/mysql.h
+-
+string
+-
+vector
+-
+memory
+-
+connection_pool.h
+../connection_pool/connection_pool.h
+
 ../connection_pool/connection_pool.h
 mysql/mysql.h
 -
@@ -79,4 +91,6 @@ data.h
 /root/practice_project/UdpChatSystem/server/data.h
 connection_pool.h
 /root/practice_project/UdpChatSystem/server/connection_pool.h
+connection.h
+/root/practice_project/UdpChatSystem/server/connection.h
 

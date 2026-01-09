@@ -8,6 +8,7 @@ file(REMOVE_RECURSE
   "CMakeFiles/chatClient.dir/myjson/read.cpp.o"
   "CMakeFiles/chatClient.dir/myjson/value.cpp.o"
   "CMakeFiles/chatClient.dir/myjson/write.cpp.o"
+  "CMakeFiles/chatClient.dir/window/chat_window.cpp.o"
   "CMakeFiles/chatClient.dir/window/loginWindow.cpp.o"
   "CMakeFiles/chatClient.dir/window/window.cpp.o"
   "chatClient"

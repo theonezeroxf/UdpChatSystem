@@ -1,7 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/chatServer.dir/chatServer.cpp.o"
   "CMakeFiles/chatServer.dir/comm/data.cpp.o"
-  "CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o"
+  "CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o"
+  "CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o"
   "CMakeFiles/chatServer.dir/myjson/main.cpp.o"
   "CMakeFiles/chatServer.dir/myjson/read.cpp.o"
   "CMakeFiles/chatServer.dir/myjson/value.cpp.o"

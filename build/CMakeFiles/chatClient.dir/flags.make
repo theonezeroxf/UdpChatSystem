@@ -6,5 +6,5 @@ CXX_FLAGS = -g   -O0 -std=gnu++17
 
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window 
+CXX_INCLUDES = -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool 
 

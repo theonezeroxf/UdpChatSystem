@@ -111,6 +111,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named chatClient
+
+# Build rule for target.
+chatClient: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 chatClient
+.PHONY : chatClient
+
+# fast build rule for target.
+chatClient/fast:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/build
+.PHONY : chatClient/fast
+
+#=============================================================================
 # Target rules for targets named chatServer
 
 # Build rule for target.
@@ -122,6 +135,33 @@ chatServer: cmake_check_build_system
 chatServer/fast:
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/build
 .PHONY : chatServer/fast
+
+chatClientMain.o: chatClientMain.cpp.o
+
+.PHONY : chatClientMain.o
+
+# target to build an object file
+chatClientMain.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/chatClientMain.cpp.o
+.PHONY : chatClientMain.cpp.o
+
+chatClientMain.i: chatClientMain.cpp.i
+
+.PHONY : chatClientMain.i
+
+# target to preprocess a source file
+chatClientMain.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/chatClientMain.cpp.i
+.PHONY : chatClientMain.cpp.i
+
+chatClientMain.s: chatClientMain.cpp.s
+
+.PHONY : chatClientMain.s
+
+# target to generate assembly for a file
+chatClientMain.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/chatClientMain.cpp.s
+.PHONY : chatClientMain.cpp.s
 
 chatServer.o: chatServer.cpp.o
 
@@ -150,12 +190,67 @@ chatServer.cpp.s:
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/chatServer.cpp.s
 .PHONY : chatServer.cpp.s
 
+client/chat_client.o: client/chat_client.cpp.o
+
+.PHONY : client/chat_client.o
+
+# target to build an object file
+client/chat_client.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/client/chat_client.cpp.o
+.PHONY : client/chat_client.cpp.o
+
+client/chat_client.i: client/chat_client.cpp.i
+
+.PHONY : client/chat_client.i
+
+# target to preprocess a source file
+client/chat_client.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/client/chat_client.cpp.i
+.PHONY : client/chat_client.cpp.i
+
+client/chat_client.s: client/chat_client.cpp.s
+
+.PHONY : client/chat_client.s
+
+# target to generate assembly for a file
+client/chat_client.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/client/chat_client.cpp.s
+.PHONY : client/chat_client.cpp.s
+
+client/udp_client.o: client/udp_client.cpp.o
+
+.PHONY : client/udp_client.o
+
+# target to build an object file
+client/udp_client.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/client/udp_client.cpp.o
+.PHONY : client/udp_client.cpp.o
+
+client/udp_client.i: client/udp_client.cpp.i
+
+.PHONY : client/udp_client.i
+
+# target to preprocess a source file
+client/udp_client.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/client/udp_client.cpp.i
+.PHONY : client/udp_client.cpp.i
+
+client/udp_client.s: client/udp_client.cpp.s
+
+.PHONY : client/udp_client.s
+
+# target to generate assembly for a file
+client/udp_client.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/client/udp_client.cpp.s
+.PHONY : client/udp_client.cpp.s
+
 comm/data.o: comm/data.cpp.o
 
 .PHONY : comm/data.o
 
 # target to build an object file
 comm/data.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/comm/data.cpp.o
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/comm/data.cpp.o
 .PHONY : comm/data.cpp.o
 
@@ -165,6 +260,7 @@ comm/data.i: comm/data.cpp.i
 
 # target to preprocess a source file
 comm/data.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/comm/data.cpp.i
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/comm/data.cpp.i
 .PHONY : comm/data.cpp.i
 
@@ -174,8 +270,63 @@ comm/data.s: comm/data.cpp.s
 
 # target to generate assembly for a file
 comm/data.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/comm/data.cpp.s
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/comm/data.cpp.s
 .PHONY : comm/data.cpp.s
+
+connection_pool/connection.o: connection_pool/connection.cpp.o
+
+.PHONY : connection_pool/connection.o
+
+# target to build an object file
+connection_pool/connection.cpp.o:
+	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o
+.PHONY : connection_pool/connection.cpp.o
+
+connection_pool/connection.i: connection_pool/connection.cpp.i
+
+.PHONY : connection_pool/connection.i
+
+# target to preprocess a source file
+connection_pool/connection.cpp.i:
+	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/connection_pool/connection.cpp.i
+.PHONY : connection_pool/connection.cpp.i
+
+connection_pool/connection.s: connection_pool/connection.cpp.s
+
+.PHONY : connection_pool/connection.s
+
+# target to generate assembly for a file
+connection_pool/connection.cpp.s:
+	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/connection_pool/connection.cpp.s
+.PHONY : connection_pool/connection.cpp.s
+
+connection_pool/connection_pool.o: connection_pool/connection_pool.cpp.o
+
+.PHONY : connection_pool/connection_pool.o
+
+# target to build an object file
+connection_pool/connection_pool.cpp.o:
+	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o
+.PHONY : connection_pool/connection_pool.cpp.o
+
+connection_pool/connection_pool.i: connection_pool/connection_pool.cpp.i
+
+.PHONY : connection_pool/connection_pool.i
+
+# target to preprocess a source file
+connection_pool/connection_pool.cpp.i:
+	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.i
+.PHONY : connection_pool/connection_pool.cpp.i
+
+connection_pool/connection_pool.s: connection_pool/connection_pool.cpp.s
+
+.PHONY : connection_pool/connection_pool.s
+
+# target to generate assembly for a file
+connection_pool/connection_pool.cpp.s:
+	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.s
+.PHONY : connection_pool/connection_pool.cpp.s
 
 data_pool/data_pool.o: data_pool/data_pool.cpp.o
 
@@ -183,7 +334,7 @@ data_pool/data_pool.o: data_pool/data_pool.cpp.o
 
 # target to build an object file
 data_pool/data_pool.cpp.o:
-	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/data_pool/data_pool.cpp.o
 .PHONY : data_pool/data_pool.cpp.o
 
 data_pool/data_pool.i: data_pool/data_pool.cpp.i
@@ -192,7 +343,7 @@ data_pool/data_pool.i: data_pool/data_pool.cpp.i
 
 # target to preprocess a source file
 data_pool/data_pool.cpp.i:
-	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.i
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/data_pool/data_pool.cpp.i
 .PHONY : data_pool/data_pool.cpp.i
 
 data_pool/data_pool.s: data_pool/data_pool.cpp.s
@@ -201,7 +352,7 @@ data_pool/data_pool.s: data_pool/data_pool.cpp.s
 
 # target to generate assembly for a file
 data_pool/data_pool.cpp.s:
-	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.s
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/data_pool/data_pool.cpp.s
 .PHONY : data_pool/data_pool.cpp.s
 
 myjson/main.o: myjson/main.cpp.o
@@ -210,6 +361,7 @@ myjson/main.o: myjson/main.cpp.o
 
 # target to build an object file
 myjson/main.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/main.cpp.o
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/main.cpp.o
 .PHONY : myjson/main.cpp.o
 
@@ -219,6 +371,7 @@ myjson/main.i: myjson/main.cpp.i
 
 # target to preprocess a source file
 myjson/main.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/main.cpp.i
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/main.cpp.i
 .PHONY : myjson/main.cpp.i
 
@@ -228,6 +381,7 @@ myjson/main.s: myjson/main.cpp.s
 
 # target to generate assembly for a file
 myjson/main.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/main.cpp.s
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/main.cpp.s
 .PHONY : myjson/main.cpp.s
 
@@ -237,6 +391,7 @@ myjson/read.o: myjson/read.cpp.o
 
 # target to build an object file
 myjson/read.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/read.cpp.o
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/read.cpp.o
 .PHONY : myjson/read.cpp.o
 
@@ -246,6 +401,7 @@ myjson/read.i: myjson/read.cpp.i
 
 # target to preprocess a source file
 myjson/read.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/read.cpp.i
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/read.cpp.i
 .PHONY : myjson/read.cpp.i
 
@@ -255,6 +411,7 @@ myjson/read.s: myjson/read.cpp.s
 
 # target to generate assembly for a file
 myjson/read.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/read.cpp.s
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/read.cpp.s
 .PHONY : myjson/read.cpp.s
 
@@ -264,6 +421,7 @@ myjson/value.o: myjson/value.cpp.o
 
 # target to build an object file
 myjson/value.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/value.cpp.o
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/value.cpp.o
 .PHONY : myjson/value.cpp.o
 
@@ -273,6 +431,7 @@ myjson/value.i: myjson/value.cpp.i
 
 # target to preprocess a source file
 myjson/value.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/value.cpp.i
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/value.cpp.i
 .PHONY : myjson/value.cpp.i
 
@@ -282,6 +441,7 @@ myjson/value.s: myjson/value.cpp.s
 
 # target to generate assembly for a file
 myjson/value.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/value.cpp.s
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/value.cpp.s
 .PHONY : myjson/value.cpp.s
 
@@ -291,6 +451,7 @@ myjson/write.o: myjson/write.cpp.o
 
 # target to build an object file
 myjson/write.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/write.cpp.o
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/write.cpp.o
 .PHONY : myjson/write.cpp.o
 
@@ -300,6 +461,7 @@ myjson/write.i: myjson/write.cpp.i
 
 # target to preprocess a source file
 myjson/write.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/write.cpp.i
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/write.cpp.i
 .PHONY : myjson/write.cpp.i
 
@@ -309,6 +471,7 @@ myjson/write.s: myjson/write.cpp.s
 
 # target to generate assembly for a file
 myjson/write.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/myjson/write.cpp.s
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/myjson/write.cpp.s
 .PHONY : myjson/write.cpp.s
 
@@ -366,6 +529,87 @@ server/udp_server.cpp.s:
 	$(MAKE) -f CMakeFiles/chatServer.dir/build.make CMakeFiles/chatServer.dir/server/udp_server.cpp.s
 .PHONY : server/udp_server.cpp.s
 
+window/chat_window.o: window/chat_window.cpp.o
+
+.PHONY : window/chat_window.o
+
+# target to build an object file
+window/chat_window.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/chat_window.cpp.o
+.PHONY : window/chat_window.cpp.o
+
+window/chat_window.i: window/chat_window.cpp.i
+
+.PHONY : window/chat_window.i
+
+# target to preprocess a source file
+window/chat_window.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/chat_window.cpp.i
+.PHONY : window/chat_window.cpp.i
+
+window/chat_window.s: window/chat_window.cpp.s
+
+.PHONY : window/chat_window.s
+
+# target to generate assembly for a file
+window/chat_window.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/chat_window.cpp.s
+.PHONY : window/chat_window.cpp.s
+
+window/loginWindow.o: window/loginWindow.cpp.o
+
+.PHONY : window/loginWindow.o
+
+# target to build an object file
+window/loginWindow.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/loginWindow.cpp.o
+.PHONY : window/loginWindow.cpp.o
+
+window/loginWindow.i: window/loginWindow.cpp.i
+
+.PHONY : window/loginWindow.i
+
+# target to preprocess a source file
+window/loginWindow.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/loginWindow.cpp.i
+.PHONY : window/loginWindow.cpp.i
+
+window/loginWindow.s: window/loginWindow.cpp.s
+
+.PHONY : window/loginWindow.s
+
+# target to generate assembly for a file
+window/loginWindow.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/loginWindow.cpp.s
+.PHONY : window/loginWindow.cpp.s
+
+window/window.o: window/window.cpp.o
+
+.PHONY : window/window.o
+
+# target to build an object file
+window/window.cpp.o:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/window.cpp.o
+.PHONY : window/window.cpp.o
+
+window/window.i: window/window.cpp.i
+
+.PHONY : window/window.i
+
+# target to preprocess a source file
+window/window.cpp.i:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/window.cpp.i
+.PHONY : window/window.cpp.i
+
+window/window.s: window/window.cpp.s
+
+.PHONY : window/window.s
+
+# target to generate assembly for a file
+window/window.cpp.s:
+	$(MAKE) -f CMakeFiles/chatClient.dir/build.make CMakeFiles/chatClient.dir/window/window.cpp.s
+.PHONY : window/window.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -373,14 +617,30 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
+	@echo "... chatClient"
 	@echo "... rebuild_cache"
 	@echo "... chatServer"
+	@echo "... chatClientMain.o"
+	@echo "... chatClientMain.i"
+	@echo "... chatClientMain.s"
 	@echo "... chatServer.o"
 	@echo "... chatServer.i"
 	@echo "... chatServer.s"
+	@echo "... client/chat_client.o"
+	@echo "... client/chat_client.i"
+	@echo "... client/chat_client.s"
+	@echo "... client/udp_client.o"
+	@echo "... client/udp_client.i"
+	@echo "... client/udp_client.s"
 	@echo "... comm/data.o"
 	@echo "... comm/data.i"
 	@echo "... comm/data.s"
+	@echo "... connection_pool/connection.o"
+	@echo "... connection_pool/connection.i"
+	@echo "... connection_pool/connection.s"
+	@echo "... connection_pool/connection_pool.o"
+	@echo "... connection_pool/connection_pool.i"
+	@echo "... connection_pool/connection_pool.s"
 	@echo "... data_pool/data_pool.o"
 	@echo "... data_pool/data_pool.i"
 	@echo "... data_pool/data_pool.s"
@@ -402,6 +662,15 @@ help:
 	@echo "... server/udp_server.o"
 	@echo "... server/udp_server.i"
 	@echo "... server/udp_server.s"
+	@echo "... window/chat_window.o"
+	@echo "... window/chat_window.i"
+	@echo "... window/chat_window.s"
+	@echo "... window/loginWindow.o"
+	@echo "... window/loginWindow.i"
+	@echo "... window/loginWindow.s"
+	@echo "... window/window.o"
+	@echo "... window/window.i"
+	@echo "... window/window.s"
 .PHONY : help
 
 

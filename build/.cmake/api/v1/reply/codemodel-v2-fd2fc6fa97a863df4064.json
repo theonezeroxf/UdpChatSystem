@@ -14,7 +14,8 @@
 					"source" : ".",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
@@ -29,7 +30,8 @@
 					"name" : "UDPSystem",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
@@ -37,8 +39,15 @@
 			[
 				{
 					"directoryIndex" : 0,
+					"id" : "chatClient::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-chatClient-Debug-d9855a8326c6bf9b31d3.json",
+					"name" : "chatClient",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
 					"id" : "chatServer::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-chatServer-Debug-bc213bcba649192bd71c.json",
+					"jsonFile" : "target-chatServer-Debug-33269d08aa9f4b3a02ed.json",
 					"name" : "chatServer",
 					"projectIndex" : 0
 				}

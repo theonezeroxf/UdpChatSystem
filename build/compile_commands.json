@@ -1,6 +1,66 @@
 [
 {
   "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/chatClientMain.cpp.o -c /root/practice_project/UdpChatSystem/chatClientMain.cpp",
+  "file": "/root/practice_project/UdpChatSystem/chatClientMain.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/client/chat_client.cpp.o -c /root/practice_project/UdpChatSystem/client/chat_client.cpp",
+  "file": "/root/practice_project/UdpChatSystem/client/chat_client.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/client/udp_client.cpp.o -c /root/practice_project/UdpChatSystem/client/udp_client.cpp",
+  "file": "/root/practice_project/UdpChatSystem/client/udp_client.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/comm/data.cpp.o -c /root/practice_project/UdpChatSystem/comm/data.cpp",
+  "file": "/root/practice_project/UdpChatSystem/comm/data.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/data_pool/data_pool.cpp.o -c /root/practice_project/UdpChatSystem/data_pool/data_pool.cpp",
+  "file": "/root/practice_project/UdpChatSystem/data_pool/data_pool.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/myjson/main.cpp.o -c /root/practice_project/UdpChatSystem/myjson/main.cpp",
+  "file": "/root/practice_project/UdpChatSystem/myjson/main.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/myjson/read.cpp.o -c /root/practice_project/UdpChatSystem/myjson/read.cpp",
+  "file": "/root/practice_project/UdpChatSystem/myjson/read.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/myjson/value.cpp.o -c /root/practice_project/UdpChatSystem/myjson/value.cpp",
+  "file": "/root/practice_project/UdpChatSystem/myjson/value.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/myjson/write.cpp.o -c /root/practice_project/UdpChatSystem/myjson/write.cpp",
+  "file": "/root/practice_project/UdpChatSystem/myjson/write.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/window/chat_window.cpp.o -c /root/practice_project/UdpChatSystem/window/chat_window.cpp",
+  "file": "/root/practice_project/UdpChatSystem/window/chat_window.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/window/loginWindow.cpp.o -c /root/practice_project/UdpChatSystem/window/loginWindow.cpp",
+  "file": "/root/practice_project/UdpChatSystem/window/loginWindow.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatClient.dir/window/window.cpp.o -c /root/practice_project/UdpChatSystem/window/window.cpp",
+  "file": "/root/practice_project/UdpChatSystem/window/window.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
   "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatServer.dir/chatServer.cpp.o -c /root/practice_project/UdpChatSystem/chatServer.cpp",
   "file": "/root/practice_project/UdpChatSystem/chatServer.cpp"
 },
@@ -21,8 +81,13 @@
 },
 {
   "directory": "/root/practice_project/UdpChatSystem/build",
-  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatServer.dir/data_pool/data_pool.cpp.o -c /root/practice_project/UdpChatSystem/data_pool/data_pool.cpp",
-  "file": "/root/practice_project/UdpChatSystem/data_pool/data_pool.cpp"
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatServer.dir/connection_pool/connection.cpp.o -c /root/practice_project/UdpChatSystem/connection_pool/connection.cpp",
+  "file": "/root/practice_project/UdpChatSystem/connection_pool/connection.cpp"
+},
+{
+  "directory": "/root/practice_project/UdpChatSystem/build",
+  "command": "/usr/bin/g++   -I/root/practice_project/UdpChatSystem/client -I/root/practice_project/UdpChatSystem/comm -I/root/practice_project/UdpChatSystem/data_pool -I/root/practice_project/UdpChatSystem/lib/include -I/root/practice_project/UdpChatSystem/myjson -I/root/practice_project/UdpChatSystem/server -I/root/practice_project/UdpChatSystem/window -I/root/practice_project/UdpChatSystem/connection_pool  -g   -O0 -std=gnu++17 -o CMakeFiles/chatServer.dir/connection_pool/connection_pool.cpp.o -c /root/practice_project/UdpChatSystem/connection_pool/connection_pool.cpp",
+  "file": "/root/practice_project/UdpChatSystem/connection_pool/connection_pool.cpp"
 },
 {
   "directory": "/root/practice_project/UdpChatSystem/build",
